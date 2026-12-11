@@ -289,7 +289,6 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 </style>
 </head>
 <body>
-<!-- PWA Install Bar (shown automatically when browser fires beforeinstallprompt) -->
 <div id="install-bar" style="display:none;background:#0f766e;padding:10px 16px;align-items:center;justify-content:space-between;gap:12px">
   <span style="color:#fff;font-size:13px">&#x1F4F1; Install AquaBot on your phone!</span>
   <button onclick="installApp()" style="background:#fff;color:#0f766e;border:none;border-radius:16px;padding:6px 16px;font-size:12px;font-weight:600;cursor:pointer">Install</button>
@@ -333,7 +332,6 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
   <button id="send-btn" onclick="sendMessage()">&#x27A4;</button>
 </div>
 
-<!-- Fallback Install Guide Modal -->
 <div class="modal-backdrop" id="install-modal" onclick="if(event.target===this)closeInstallModal()">
   <div class="modal-card">
     <h3>Install AquaBot</h3>
@@ -355,7 +353,6 @@ const input = document.getElementById('msg-input');
 const sendBtn = document.getElementById('send-btn');
 const themeBtn = document.getElementById('theme-btn');
 
-// ── Theme (Dark / Light Mode) ───────────────────
 function applyTheme(isDark) {
   document.body.classList.toggle('dark', isDark);
   themeBtn.innerHTML = isDark ? '&#x2600;&#xFE0F;' : '&#x1F319;';
@@ -462,7 +459,6 @@ input.addEventListener('input', function() {
   this.style.height = Math.min(this.scrollHeight, 100) + 'px';
 });
 
-// ── PWA Service Worker Registration ──────────────
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js')
@@ -471,7 +467,6 @@ if ('serviceWorker' in navigator) {
   });
 }
 
-// ── PWA Install Prompt & Fallback Modal ──────────
 let deferredPrompt;
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
@@ -542,11 +537,25 @@ def manifest():
 def service_worker():
     return send_from_directory('.', 'sw.js', mimetype='application/javascript')
 
-@app.route('/offline')
-def offline():
-    return render_template_string("""<!DOCTYPE html>
+OFFLINE_HTML = """<!DOCTYPE html>
 <html><head><meta charset=UTF-8><meta name=viewport content='width=device-width,initial-scale=1'>
 <title>AquaBot - Offline</title>
 <style>body{font-family:Inter,sans-serif;background:#f0fdfa;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}
 .box{text-align:center;padding:2rem;background:#fff;border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,.1);max-width:320px}
-h2{color:#0f766e}p{color:#64748b;font-size:1
+h2{color:#0f766e}p{color:#64748b;font-size:14px}
+.btn{background:#0d9488;color:#fff;border:none;border-radius:8px;padding:10px 24px;cursor:pointer;font-size:14px;margin-top:1rem}</style>
+</head><body><div class=box>
+<div style=font-size:48px>🦐</div>
+<h2>You're Offline</h2>
+<p>Internet connection లేదు.<br>Connection వచ్చిన తర్వాత మళ్ళీ try చేయండి.</p>
+<button class=btn onclick=location.reload()>Try Again</button>
+</div></body></html>"""
+
+@app.route('/offline')
+def offline():
+    return render_template_string(OFFLINE_HTML)
+
+if __name__ == '__main__':
+    port = int(os.environ.get('PORT', 5000))
+    print(f"\n  AquaBot running at http://localhost:{port}\n  Open this in your browser!\n")
+    app.run(debug=False, host='0.0.0.0', port=port)
