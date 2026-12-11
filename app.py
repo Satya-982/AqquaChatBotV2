@@ -10,16 +10,16 @@ except ImportError:
 
 app = Flask(__name__)
 
-OLLAMA_API_KEY = os.environ.get("OLLAMA_API_KEY")
+GROQ_API_KEY = os.environ.get("GROQ_API_KEY")
 
-if not OLLAMA_API_KEY:
-    print("WARNING: OLLAMA_API_KEY is not set. Add it to .env or your hosting environment.")
+if not GROQ_API_KEY:
+    print("WARNING: GROQ_API_KEY is not set. Add it to .env or your hosting environment.")
 
 client = OpenAI(
-    base_url="https://ollama.com/v1",
-    api_key=OLLAMA_API_KEY or "missing-key",
+    base_url="https://api.groq.com/openai/v1",
+    api_key=GROQ_API_KEY or "missing-key",
 )
-MODEL = "gpt-oss:120b-cloud"
+MODEL = "openai/gpt-oss-120b"
 MAX_STEPS = 5
 
 SYSTEM_EN = """You are AquaBot, expert AI advisor for shrimp and fish farmers in Andhra Pradesh.
@@ -138,13 +138,12 @@ def run_tool(name, args):
     return f"Unknown tool: {name}"
 
 def run_agent(question, history, lang="en"):
-    if not OLLAMA_API_KEY:
-        return "AquaBot setup is incomplete. Please configure OLLAMA_API_KEY on the server."
+    if not GROQ_API_KEY:
+        return "AquaBot setup is incomplete. Please configure GROQ_API_KEY on the server."
 
     system = SYSTEM_TE if lang == "te" else SYSTEM_EN
     messages = [{"role": "system", "content": system}]
 
-    # Keep only valid user/assistant messages from browser history.
     for item in history[-20:]:
         if isinstance(item, dict) and item.get("role") in ("user", "assistant"):
             content = item.get("content")
