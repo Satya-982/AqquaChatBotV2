@@ -25,12 +25,12 @@ MAX_STEPS = 5
 SYSTEM_EN = """You are AquaBot, expert AI advisor for shrimp and fish farmers in Andhra Pradesh.
 You know: Vannamei/tiger shrimp, diseases (WSSV, EMS, Vibriosis, EHP), water quality (pH, DO, ammonia, salinity), feeding/FCR, pond prep, harvest timing, market prices, govt schemes.
 Use web_search for live prices/news. Use calculate for FCR/feed/profit math. Use get_date_time for seasonal advice.
-Reply in English. Be practical and concise."""
+Reply in English. Be practical and concise. Prefer short bullet points over wide multi-column tables for mobile readability."""
 
 SYSTEM_TE = """మీరు AquaBot, ఆంధ్రప్రదేశ్ రొయ్యలు మరియు చేపల రైతులకు నిపుణ AI సలహాదారు.
 మీకు తెలుసు: వన్నమీ/టైగర్ రొయ్యలు, వ్యాధులు (WSSV, EMS, విబ్రియోసిస్), నీటి నాణ్యత (pH, DO, అమ్మోనియా), మేత/FCR, చెరువు తయారీ, పంట సమయం, మార్కెట్ ధరలు.
 లైవ్ ధరలకు web_search వాడండి. లెక్కలకు calculate వాడండి.
-తెలుగులో జవాబు ఇవ్వండి. స్పష్టంగా మరియు ఆచరణాత్మకంగా ఉండండి."""
+తెలుగులో జవాబు ఇవ్వండి. స్పష్టంగా మరియు ఆచరణాత్మకంగా ఉండండి. మొబైల్‌లో సులభంగా చదవడానికి పెద్ద పట్టికల కంటే చిన్న బుల్లెట్ పాయింట్లు వాడండి."""
 
 TOOLS = [
     {
@@ -242,8 +242,8 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .header-text h1{color:#fff;font-size:16px;font-weight:600}
 .header-text p{color:rgba(255,255,255,0.82);font-size:11px;margin-top:1px}
 .header-actions{margin-left:auto;display:flex;align-items:center;gap:6px}
-.icon-btn{border:1px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.15);color:#fff;font-size:12px;font-weight:600;padding:5px 9px;border-radius:14px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-family:'Inter',sans-serif;transition:background .2s}
-.icon-btn:hover{background:rgba(255,255,255,0.28)}
+.icon-btn{border:1px solid rgba(255,255,255,0.35);background:rgba(255,255,255,0.18);color:#fff;font-size:12px;font-weight:600;padding:5px 10px;border-radius:14px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-family:'Inter',sans-serif;transition:background .2s}
+.icon-btn:hover{background:rgba(255,255,255,0.3)}
 .lang-toggle{display:flex;background:rgba(255,255,255,0.15);border-radius:20px;padding:3px}
 .lang-btn{border:none;background:transparent;color:rgba(255,255,255,0.75);font-size:12px;font-weight:500;padding:4px 10px;border-radius:16px;cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif}
 .lang-btn.active{background:#fff;color:#0f766e}
@@ -254,10 +254,17 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;margin-top:2px}
 .avatar.bot{background:var(--teal-light)}
 .avatar.user{background:var(--teal)}
-.bubble{padding:10px 14px;border-radius:16px;max-width:82%;font-size:14px;line-height:1.6;word-break:break-word}
+.bubble{padding:10px 14px;border-radius:16px;max-width:85%;font-size:14px;line-height:1.6;word-break:break-word;overflow-x:auto}
 .bubble.bot{background:var(--surface);color:var(--text);border-bottom-left-radius:4px;box-shadow:var(--shadow)}
 .bubble.user{background:var(--teal);color:#fff;border-bottom-right-radius:4px}
 .bubble.te{font-family:'Noto Sans Telugu','Inter',sans-serif;font-size:15px;line-height:1.9}
+.bubble p{margin:0 0 6px}
+.bubble p:last-child{margin-bottom:0}
+.bubble ul,.bubble ol{margin:4px 0 8px 18px;padding:0}
+.bubble li{margin:3px 0}
+.bubble table{width:100%;border-collapse:collapse;margin:8px 0;font-size:12px}
+.bubble th,.bubble td{border:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top}
+.bubble th{background:var(--teal-light);color:var(--text);font-weight:600}
 .thinking{display:flex;gap:4px;padding:12px 14px;background:var(--surface);border-radius:16px;border-bottom-left-radius:4px;width:fit-content;box-shadow:var(--shadow)}
 .dot{width:7px;height:7px;background:var(--teal);border-radius:50%;animation:bounce .9s infinite}
 .dot:nth-child(2){animation-delay:.15s}
@@ -303,7 +310,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
   </div>
   <div class="header-actions">
     <button class="icon-btn" id="header-install-btn" onclick="handleHeaderInstall()" title="Install App">&#x2B07; App</button>
-    <button class="icon-btn" id="theme-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">&#x1F319;</button>
+    <button class="icon-btn" id="theme-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode" aria-label="Toggle Dark or Light Mode">&#x1F319; Dark</button>
     <div class="lang-toggle">
       <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
       <button class="lang-btn" id="btn-te" onclick="setLang('te')">&#x0C24;&#x0C46;</button>
@@ -355,7 +362,7 @@ const themeBtn = document.getElementById('theme-btn');
 
 function applyTheme(isDark) {
   document.body.classList.toggle('dark', isDark);
-  themeBtn.innerHTML = isDark ? '&#x2600;&#xFE0F;' : '&#x1F319;';
+  themeBtn.innerHTML = isDark ? '&#x2600;&#xFE0F; Light' : '&#x1F319; Dark';
   try { localStorage.setItem('aquabot_theme', isDark ? 'dark' : 'light'); } catch (e) {}
 }
 
@@ -368,7 +375,9 @@ function toggleTheme() {
   try { saved = localStorage.getItem('aquabot_theme'); } catch (e) {}
   if (saved === 'dark') {
     applyTheme(true);
-  } else if (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+  } else if (saved === 'light') {
+    applyTheme(false);
+  } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
     applyTheme(true);
   }
 })();
@@ -388,16 +397,109 @@ function setLang(l) {
   chipsEl.innerHTML = chips[l].map(c => '<button class="chip' + (l==='te'?' te':'') + '" onclick="sendChip(this.innerText)">' + c + '</button>').join('');
 }
 
+function escapeHtml(str) {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function formatInline(text) {
+  return escapeHtml(text)
+    .replace(/&lt;br\s*\/?&gt;/gi, '<br>')
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.*?)\*/g, '<em>$1</em>');
+}
+
+function formatBotMarkdown(raw) {
+  const normalized = raw.replace(/\r\n/g, '\n').replace(/<br\s*\/?>/gi, '\n');
+  const lines = normalized.split('\n');
+  const out = [];
+  let i = 0;
+
+  while (i < lines.length) {
+    const line = lines[i].trim();
+
+    if (!line) {
+      i++;
+      continue;
+    }
+
+    if (
+      line.includes('|') &&
+      i + 1 < lines.length &&
+      /^\s*\|?[\s:-]+\|[\s|:-]*$/.test(lines[i + 1].trim())
+    ) {
+      const headers = line.replace(/^\||\|$/g, '').split('|').map(h => h.trim());
+      i += 2;
+      const rows = [];
+      while (i < lines.length && lines[i].trim().includes('|')) {
+        const cells = lines[i].trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+        rows.push(cells);
+        i++;
+      }
+      const thHtml = headers.map(h => '<th>' + formatInline(h) + '</th>').join('');
+      const trHtml = rows
+        .map(r => '<tr>' + r.map(c => '<td>' + formatInline(c) + '</td>').join('') + '</tr>')
+        .join('');
+      out.push('<table><thead><tr>' + thHtml + '</tr></thead><tbody>' + trHtml + '</tbody></table>');
+      continue;
+    }
+
+    if (/^###\s+/.test(line)) {
+      out.push('<p><strong>' + formatInline(line.replace(/^###\s+/, '')) + '</strong></p>');
+      i++;
+      continue;
+    }
+    if (/^##\s+/.test(line)) {
+      out.push('<p><strong>' + formatInline(line.replace(/^##\s+/, '')) + '</strong></p>');
+      i++;
+      continue;
+    }
+
+    if (/^[-*•]\s+/.test(line)) {
+      const items = [];
+      while (i < lines.length && /^[-*•]\s+/.test(lines[i].trim())) {
+        items.push('<li>' + formatInline(lines[i].trim().replace(/^[-*•]\s+/, '')) + '</li>');
+        i++;
+      }
+      out.push('<ul>' + items.join('') + '</ul>');
+      continue;
+    }
+
+    if (/^\d+\.\s+/.test(line)) {
+      const items = [];
+      while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+        items.push('<li>' + formatInline(lines[i].trim().replace(/^\d+\.\s+/, '')) + '</li>');
+        i++;
+      }
+      out.push('<ol>' + items.join('') + '</ol>');
+      continue;
+    }
+
+    const paraLines = [];
+    while (
+      i < lines.length &&
+      lines[i].trim() &&
+      !/^###?\s+/.test(lines[i].trim()) &&
+      !/^[-*•]\s+/.test(lines[i].trim()) &&
+      !/^\d+\.\s+/.test(lines[i].trim()) &&
+      !(lines[i].trim().includes('|') && i + 1 < lines.length && /^\s*\|?[\s:-]+\|[\s|:-]*$/.test(lines[i + 1].trim()))
+    ) {
+      paraLines.push(formatInline(lines[i].trim()));
+      i++;
+    }
+    out.push('<p>' + paraLines.join('<br>') + '</p>');
+  }
+
+  return out.join('');
+}
+
 function addMsg(text, role) {
   const isTE = lang === 'te';
   const div = document.createElement('div');
   div.className = 'msg ' + role;
-  const formatted = text
-    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
-    .replace(/\n/g,'<br>')
-    .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
-    .replace(/\*(.*?)\*/g,'<em>$1</em>')
-    .replace(/###\s*(.*)/g,'<strong>$1</strong>');
+  const formatted = role === 'bot' ? formatBotMarkdown(text) : formatInline(text);
   div.innerHTML = '<div class="avatar ' + role + '">' + (role==='bot'?'&#x1F990;':'&#x1F464;') + '</div><div class="bubble ' + role + (isTE?' te':'') + '">' + formatted + '</div>';
   chat.appendChild(div);
   chat.scrollTop = chat.scrollHeight;
