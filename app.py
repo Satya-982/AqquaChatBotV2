@@ -212,16 +212,42 @@ HTML = r"""<!DOCTYPE html>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--teal:#0d9488;--teal-dark:#0f766e;--teal-light:#ccfbf1;--text:#1e293b;--muted:#64748b;--border:#e2e8f0}
-body{font-family:'Inter',sans-serif;background:#f0fdfa;min-height:100vh;display:flex;flex-direction:column}
-.header{background:linear-gradient(135deg,#0f766e,#0d9488);padding:14px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,0.15)}
-.header-icon{width:44px;height:44px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px}
-.header-text h1{color:#fff;font-size:17px;font-weight:600}
-.header-text p{color:rgba(255,255,255,0.8);font-size:12px;margin-top:1px}
-.lang-toggle{margin-left:auto;display:flex;background:rgba(255,255,255,0.15);border-radius:20px;padding:3px}
-.lang-btn{border:none;background:transparent;color:rgba(255,255,255,0.7);font-size:12px;font-weight:500;padding:5px 12px;border-radius:16px;cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif}
-.lang-btn.active{background:#fff;color:var(--teal-dark)}
-.chat-area{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;padding-bottom:140px}
+:root{
+  --teal:#0d9488;
+  --teal-dark:#0f766e;
+  --teal-light:#ccfbf1;
+  --bg:#f0fdfa;
+  --surface:#ffffff;
+  --chip-bg:#ffffff;
+  --text:#1e293b;
+  --muted:#64748b;
+  --border:#e2e8f0;
+  --shadow:0 1px 3px rgba(0,0,0,0.08);
+}
+body.dark{
+  --teal:#14b8a6;
+  --teal-dark:#0d9488;
+  --teal-light:#134e4a;
+  --bg:#0b1517;
+  --surface:#132226;
+  --chip-bg:#16292e;
+  --text:#e6f4f1;
+  --muted:#94a3b8;
+  --border:#233b42;
+  --shadow:0 2px 6px rgba(0,0,0,0.35);
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;transition:background .2s,color .2s}
+.header{background:linear-gradient(135deg,#0f766e,#0d9488);padding:12px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,0.15)}
+.header-icon{width:40px;height:40px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.header-text h1{color:#fff;font-size:16px;font-weight:600}
+.header-text p{color:rgba(255,255,255,0.82);font-size:11px;margin-top:1px}
+.header-actions{margin-left:auto;display:flex;align-items:center;gap:6px}
+.icon-btn{border:1px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.15);color:#fff;font-size:12px;font-weight:600;padding:5px 9px;border-radius:14px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-family:'Inter',sans-serif;transition:background .2s}
+.icon-btn:hover{background:rgba(255,255,255,0.28)}
+.lang-toggle{display:flex;background:rgba(255,255,255,0.15);border-radius:20px;padding:3px}
+.lang-btn{border:none;background:transparent;color:rgba(255,255,255,0.75);font-size:12px;font-weight:500;padding:4px 10px;border-radius:16px;cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif}
+.lang-btn.active{background:#fff;color:#0f766e}
+.chat-area{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;padding-bottom:145px}
 .msg{display:flex;gap:8px;animation:fadeUp .2s ease}
 @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .msg.user{flex-direction:row-reverse}
@@ -229,48 +255,60 @@ body{font-family:'Inter',sans-serif;background:#f0fdfa;min-height:100vh;display:
 .avatar.bot{background:var(--teal-light)}
 .avatar.user{background:var(--teal)}
 .bubble{padding:10px 14px;border-radius:16px;max-width:82%;font-size:14px;line-height:1.6;word-break:break-word}
-.bubble.bot{background:#fff;color:var(--text);border-bottom-left-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,0.08)}
+.bubble.bot{background:var(--surface);color:var(--text);border-bottom-left-radius:4px;box-shadow:var(--shadow)}
 .bubble.user{background:var(--teal);color:#fff;border-bottom-right-radius:4px}
 .bubble.te{font-family:'Noto Sans Telugu','Inter',sans-serif;font-size:15px;line-height:1.9}
-.thinking{display:flex;gap:4px;padding:12px 14px;background:#fff;border-radius:16px;border-bottom-left-radius:4px;width:fit-content;box-shadow:0 1px 3px rgba(0,0,0,0.08)}
+.thinking{display:flex;gap:4px;padding:12px 14px;background:var(--surface);border-radius:16px;border-bottom-left-radius:4px;width:fit-content;box-shadow:var(--shadow)}
 .dot{width:7px;height:7px;background:var(--teal);border-radius:50%;animation:bounce .9s infinite}
 .dot:nth-child(2){animation-delay:.15s}
 .dot:nth-child(3){animation-delay:.3s}
 @keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
 .suggestions{padding:0 16px 8px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
 .suggestions::-webkit-scrollbar{display:none}
-.chip{border:1.5px solid var(--teal);color:var(--teal);background:#fff;border-radius:20px;padding:6px 14px;font-size:12px;white-space:nowrap;cursor:pointer;font-family:'Inter',sans-serif;transition:all .15s}
+.chip{border:1.5px solid var(--teal);color:var(--teal);background:var(--chip-bg);border-radius:20px;padding:6px 14px;font-size:12px;white-space:nowrap;cursor:pointer;font-family:'Inter',sans-serif;transition:all .15s}
 .chip:hover{background:var(--teal);color:#fff}
 .chip.te{font-family:'Noto Sans Telugu','Inter',sans-serif;font-size:13px}
-.input-area{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);padding:10px 12px;display:flex;gap:8px;align-items:flex-end}
-#msg-input{flex:1;border:1.5px solid var(--border);border-radius:22px;padding:10px 16px;font-size:14px;outline:none;resize:none;max-height:100px;font-family:'Inter',sans-serif;line-height:1.5;transition:border-color .2s}
+.input-area{position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);padding:10px 12px;display:flex;gap:8px;align-items:flex-end}
+#msg-input{flex:1;border:1.5px solid var(--border);background:var(--bg);color:var(--text);border-radius:22px;padding:10px 16px;font-size:14px;outline:none;resize:none;max-height:100px;font-family:'Inter',sans-serif;line-height:1.5;transition:border-color .2s}
 #msg-input.te{font-family:'Noto Sans Telugu','Inter',sans-serif;font-size:15px}
 #msg-input:focus{border-color:var(--teal)}
 #send-btn{width:44px;height:44px;background:var(--teal);border:none;border-radius:50%;color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s}
 #send-btn:hover{background:var(--teal-dark)}
 #send-btn:disabled{background:#94a3b8;cursor:not-allowed}
-.welcome{background:#fff;border-radius:16px;padding:18px;margin-bottom:4px;box-shadow:0 1px 3px rgba(0,0,0,0.08);text-align:center}
-.welcome h2{color:var(--teal-dark);font-size:16px;margin-bottom:6px}
+.welcome{background:var(--surface);border-radius:16px;padding:18px;margin-bottom:4px;box-shadow:var(--shadow);text-align:center}
+.welcome h2{color:var(--teal);font-size:16px;margin-bottom:6px}
 .welcome p{color:var(--muted);font-size:13px;line-height:1.5}
 .wave{font-size:28px;margin-bottom:8px}
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:30;align-items:center;justify-content:center;padding:16px}
+.modal-backdrop.open{display:flex}
+.modal-card{background:var(--surface);color:var(--text);border-radius:16px;padding:20px;max-width:360px;width:100%;box-shadow:0 8px 24px rgba(0,0,0,0.25)}
+.modal-card h3{color:var(--teal);font-size:16px;margin-bottom:8px}
+.modal-card p,.modal-card li{font-size:13px;color:var(--muted);line-height:1.55}
+.modal-card ul{padding-left:18px;margin:8px 0 14px}
+.modal-close{background:var(--teal);color:#fff;border:none;border-radius:10px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer;width:100%}
 </style>
 </head>
 <body>
-<!-- PWA Install Bar -->
+<!-- PWA Install Bar (shown automatically when browser fires beforeinstallprompt) -->
 <div id="install-bar" style="display:none;background:#0f766e;padding:10px 16px;align-items:center;justify-content:space-between;gap:12px">
   <span style="color:#fff;font-size:13px">&#x1F4F1; Install AquaBot on your phone!</span>
   <button onclick="installApp()" style="background:#fff;color:#0f766e;border:none;border-radius:16px;padding:6px 16px;font-size:12px;font-weight:600;cursor:pointer">Install</button>
   <button onclick="document.getElementById('install-bar').style.display='none'" style="background:transparent;border:none;color:rgba(255,255,255,0.7);font-size:18px;cursor:pointer">&#x2715;</button>
 </div>
+
 <div class="header">
   <div class="header-icon">&#x1F990;</div>
   <div class="header-text">
     <h1>AquaBot</h1>
     <p>Shrimp &amp; Fish Farming Advisor</p>
   </div>
-  <div class="lang-toggle">
-    <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
-    <button class="lang-btn" id="btn-te" onclick="setLang('te')">&#x0C24;&#x0C46;</button>
+  <div class="header-actions">
+    <button class="icon-btn" id="header-install-btn" onclick="handleHeaderInstall()" title="Install App">&#x2B07; App</button>
+    <button class="icon-btn" id="theme-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">&#x1F319;</button>
+    <div class="lang-toggle">
+      <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" id="btn-te" onclick="setLang('te')">&#x0C24;&#x0C46;</button>
+    </div>
   </div>
 </div>
 
@@ -295,12 +333,48 @@ body{font-family:'Inter',sans-serif;background:#f0fdfa;min-height:100vh;display:
   <button id="send-btn" onclick="sendMessage()">&#x27A4;</button>
 </div>
 
+<!-- Fallback Install Guide Modal -->
+<div class="modal-backdrop" id="install-modal" onclick="if(event.target===this)closeInstallModal()">
+  <div class="modal-card">
+    <h3>Install AquaBot</h3>
+    <p id="install-modal-desc">If the browser prompt didn't appear automatically, you can install AquaBot from your browser menu:</p>
+    <ul>
+      <li><strong>Android / Desktop Chrome or Edge:</strong> Tap/click the <strong>&#8942;</strong> menu &rarr; <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>
+      <li><strong>iPhone / iPad (Safari):</strong> Tap <strong>Share</strong> &rarr; <strong>Add to Home Screen</strong>.</li>
+      <li><strong>Note:</strong> Automatic install prompts also require HTTPS (or <code>localhost</code>) plus valid <code>/manifest.json</code> and <code>/sw.js</code> files.</li>
+    </ul>
+    <button class="modal-close" onclick="closeInstallModal()">Got it</button>
+  </div>
+</div>
+
 <script>
 let lang = 'en';
 let history = [];
 const chat = document.getElementById('chat');
 const input = document.getElementById('msg-input');
 const sendBtn = document.getElementById('send-btn');
+const themeBtn = document.getElementById('theme-btn');
+
+// ── Theme (Dark / Light Mode) ───────────────────
+function applyTheme(isDark) {
+  document.body.classList.toggle('dark', isDark);
+  themeBtn.innerHTML = isDark ? '&#x2600;&#xFE0F;' : '&#x1F319;';
+  try { localStorage.setItem('aquabot_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+}
+
+function toggleTheme() {
+  applyTheme(!document.body.classList.contains('dark'));
+}
+
+(function initTheme() {
+  let saved = null;
+  try { saved = localStorage.getItem('aquabot_theme'); } catch (e) {}
+  if (saved === 'dark') {
+    applyTheme(true);
+  } else if (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    applyTheme(true);
+  }
+})();
 
 const chips = {
   en: ['White spot disease?','Vannamei price today?','Ideal pH for shrimp?','FCR calculation help','Best harvest time?','Stocking density 1 acre?'],
@@ -397,7 +471,7 @@ if ('serviceWorker' in navigator) {
   });
 }
 
-// ── PWA Install Prompt ────────────────────────────
+// ── PWA Install Prompt & Fallback Modal ──────────
 let deferredPrompt;
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
@@ -408,11 +482,29 @@ window.addEventListener('beforeinstallprompt', (e) => {
 function installApp() {
   if (deferredPrompt) {
     deferredPrompt.prompt();
-    deferredPrompt.userChoice.then(result => {
+    deferredPrompt.userChoice.then(() => {
       document.getElementById('install-bar').style.display = 'none';
       deferredPrompt = null;
     });
+  } else {
+    openInstallModal();
   }
+}
+
+function handleHeaderInstall() {
+  if (deferredPrompt) {
+    installApp();
+  } else {
+    openInstallModal();
+  }
+}
+
+function openInstallModal() {
+  document.getElementById('install-modal').classList.add('open');
+}
+
+function closeInstallModal() {
+  document.getElementById('install-modal').classList.remove('open');
 }
 </script>
 </body>
@@ -457,16 +549,4 @@ def offline():
 <title>AquaBot - Offline</title>
 <style>body{font-family:Inter,sans-serif;background:#f0fdfa;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}
 .box{text-align:center;padding:2rem;background:#fff;border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,.1);max-width:320px}
-h2{color:#0f766e}p{color:#64748b;font-size:14px}
-.btn{background:#0d9488;color:#fff;border:none;border-radius:8px;padding:10px 24px;cursor:pointer;font-size:14px;margin-top:1rem}</style>
-</head><body><div class=box>
-<div style=font-size:48px>🦐</div>
-<h2>You're Offline</h2>
-<p>Internet connection లేదు.<br>Connection వచ్చిన తర్వాత మళ్ళీ try చేయండి.</p>
-<button class=btn onclick=location.reload()>Try Again</button>
-</div></body></html>""")
-
-if __name__ == '__main__':
-    port = int(os.environ.get('PORT', 5000))
-    print(f"\n  AquaBot running at http://localhost:{port}\n  Open this in your browser!\n")
-    app.run(debug=False, host='0.0.0.0', port=port)
+h2{color:#0f766e}p{color:#64748b;font-size:1
