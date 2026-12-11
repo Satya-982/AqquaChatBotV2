@@ -19,7 +19,7 @@ client = OpenAI(
     base_url="https://ollama.com/v1",
     api_key=OLLAMA_API_KEY or "missing-key",
 )
-MODEL = "gpt-oss:120b"
+MODEL = "gpt-oss:120b-cloud"
 MAX_STEPS = 5
 
 SYSTEM_EN = """You are AquaBot, expert AI advisor for shrimp and fish farmers in Andhra Pradesh.
